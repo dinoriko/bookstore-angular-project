@@ -1,0 +1,33 @@
+<section class="login-page">
+  <div class="login-card">
+    <h2>{{ isUk ? 'Логін' : 'Login' }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="login-form">
+      <label>
+        {{ isUk ? 'Електронна пошта' : 'Email' }}
+        <input
+          type="email"
+          formControlName="email"
+          [placeholder]="isUk ? 'Електронна пошта' : 'Email'"
+        />
+      </label>
+
+      <label>
+        {{ isUk ? 'Пароль' : 'Password' }}
+        <input
+          type="password"
+          formControlName="password"
+          [placeholder]="isUk ? 'Пароль' : 'Password'"
+        />
+      </label>
+
+      <button type="submit" class="login-btn">
+        {{ isUk ? 'Увійти' : 'Login' }}
+      </button>
+    </form>
+
+    @if (error) {
+      <p class="error-text">{{ error }}</p>
+    }
+  </div>
+</section>

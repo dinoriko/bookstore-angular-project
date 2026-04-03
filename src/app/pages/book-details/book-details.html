@@ -1,0 +1,23 @@
+@if (book$ | async; as book) {
+<section class="details">
+  <a routerLink="/catalog" class="back-link">{{ translation.t().backToCatalog }}</a>
+  <div class="details-layout">
+    <img [src]="book.image" [alt]="book.title[translation.language()]" class="details-image" />
+    <div class="details-content">
+      <h2>{{ book.title[translation.language()] }}</h2>
+      <p class="author">{{ book.author }}</p>
+      <p>{{ book.description[translation.language()] }}</p>
+      <div class="info">
+        <div><strong>{{ translation.t().genre }}:</strong> {{ translation.genreLabel(book.genre) }}</div>
+        <div><strong>{{ translation.t().pages }}:</strong> {{ book.pages }}</div>
+        <div><strong>{{ translation.t().price }}:</strong> ${{ book.price }}</div>
+      </div>
+      <div class="actions">
+        <button (click)="toggleFavorite(book.id)">{{ translation.t().addFavorite }}</button>
+        <button (click)="addToCart(book.id)">{{ translation.t().addToCart }}</button>
+        <a [routerLink]="['/edit-book', book.id]">{{ translation.t().editBook }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+}

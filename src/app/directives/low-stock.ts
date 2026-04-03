@@ -1,0 +1,2 @@
+import { Directive, ElementRef, Input, OnChanges } from '@angular/core';
+@Directive({selector:'[appLowStock]'}) export class LowStockDirective implements OnChanges{ @Input() appLowStock=0; constructor(private el:ElementRef<HTMLElement>){} ngOnChanges(){const e=this.el.nativeElement; if(this.appLowStock>0&&this.appLowStock<=3){e.style.background='#fee2e2'; e.style.color='#991b1b'; e.style.fontWeight='700';} else {e.style.background='#f3f4f6'; e.style.color='#374151'; e.style.fontWeight='400';}}}

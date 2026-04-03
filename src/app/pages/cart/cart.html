@@ -1,0 +1,34 @@
+@if (cartBooks$ | async; as cartBooks) {
+  @if (cartBooks.length > 0) {
+    <section class="cart-layout">
+      <div class="cart-list">
+        @for (item of cartBooks; track item.book.id) {
+          <article class="cart-item">
+            <img [src]="item.book.image" [alt]="item.book.title[translation.language()]" class="cart-image" />
+            <div class="cart-info">
+              <h3>{{ item.book.title[translation.language()] }}</h3>
+              <p>{{ item.book.author }}</p>
+              <p>${{ item.book.price }}</p>
+            </div>
+            <div class="cart-controls">
+              <div class="qty-box">
+                <button (click)="decrease(item.book.id)">−</button>
+                <span>{{ item.quantity }}</span>
+                <button (click)="increase(item.book.id)">+</button>
+              </div>
+              <p class="subtotal">${{ item.subtotal }}</p>
+              <button class="remove" (click)="remove(item.book.id)">{{ translation.t().removeFromCart }}</button>
+            </div>
+          </article>
+        }
+      </div>
+      <aside class="summary-card">
+        <div class="summary-row"><span>{{ translation.t().totalItems }}</span><strong>{{ totalItems$ | async }}</strong></div>
+        <div class="summary-row"><span>{{ translation.t().totalPrice }}</span><strong>${{ totalPrice$ | async }}</strong></div>
+        <button type="button" class="clear-cart-btn" (click)="clearCart()">{{ translation.t().clearCart }}</button>
+      </aside>
+    </section>
+  } @else {
+    <div class="empty"><h3>{{ translation.t().emptyCart }}</h3><p>{{ translation.t().emptyCartText }}</p></div>
+  }
+}

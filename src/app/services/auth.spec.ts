@@ -1,0 +1,1 @@
+import { AuthService } from './auth'; describe('AuthService',()=>{ let service:AuthService; beforeEach(()=>{localStorage.clear(); service=new AuthService();}); it('logs in with valid credentials',()=>{expect(service.login('a@b.com','1234')).toBeTrue(); expect(service.isAuthenticated()).toBeTrue();}); });

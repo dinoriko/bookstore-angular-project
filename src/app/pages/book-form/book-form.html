@@ -1,0 +1,74 @@
+<section class="form-page">
+  <div class="form-card">
+    <h2>{{ isEditMode ? 'Edit Book' : 'Add Book' }}</h2>
+
+    <form [formGroup]="bookForm" (ngSubmit)="onSubmit()" class="book-form">
+      <label>
+        Title (EN)
+        <input type="text" formControlName="titleEn" />
+      </label>
+
+      <label>
+        Title (UK)
+        <input type="text" formControlName="titleUk" />
+      </label>
+
+      <label>
+        Author
+        <input type="text" formControlName="author" />
+      </label>
+
+      <label>
+        Genre
+        <select formControlName="genre">
+          <option value="Programming">Programming</option>
+          <option value="Design">Design</option>
+          <option value="Business">Business</option>
+          <option value="Fiction">Fiction</option>
+          <option value="Self-development">Self-development</option>
+        </select>
+      </label>
+
+      <label>
+        Price
+        <input type="number" formControlName="price" />
+      </label>
+
+      <label>
+        Rating
+        <input type="number" step="0.1" formControlName="rating" />
+      </label>
+
+      <label>
+        Pages
+        <input type="number" formControlName="pages" />
+      </label>
+
+      <label>
+        Stock
+        <input type="number" formControlName="stock" />
+      </label>
+
+      <label>
+        Image URL
+        <input type="text" formControlName="image" />
+      </label>
+
+      <label>
+        Description (EN)
+        <textarea rows="4" formControlName="descriptionEn"></textarea>
+      </label>
+
+      <label>
+        Description (UK)
+        <textarea rows="4" formControlName="descriptionUk"></textarea>
+      </label>
+
+      <div class="form-actions">
+        <button type="submit">
+          {{ isEditMode ? 'Save Changes' : 'Add Book' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

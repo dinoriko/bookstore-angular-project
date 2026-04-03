@@ -1,0 +1,42 @@
+<section class="register-page">
+  <div class="register-card">
+    <h2>{{ isUk ? 'Реєстрація' : 'Register' }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="register-form">
+      <label>
+        {{ isUk ? 'Ім’я' : 'Name' }}
+        <input
+          type="text"
+          formControlName="name"
+          [placeholder]="isUk ? 'Ім’я' : 'Name'"
+        />
+      </label>
+
+      <label>
+        {{ isUk ? 'Електронна пошта' : 'Email' }}
+        <input
+          type="email"
+          formControlName="email"
+          [placeholder]="isUk ? 'Електронна пошта' : 'Email'"
+        />
+      </label>
+
+      <label>
+        {{ isUk ? 'Пароль' : 'Password' }}
+        <input
+          type="password"
+          formControlName="password"
+          [placeholder]="isUk ? 'Пароль' : 'Password'"
+        />
+      </label>
+
+      <button type="submit" class="register-btn">
+        {{ isUk ? 'Зареєструватися' : 'Register' }}
+      </button>
+    </form>
+
+    @if (error) {
+      <p class="error-text">{{ error }}</p>
+    }
+  </div>
+</section>

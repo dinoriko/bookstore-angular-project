@@ -1,0 +1,62 @@
+<section class="home-page">
+  <div class="hero">
+    <div class="hero-text">
+      <span class="hero-tag">{{ translation.t().heroTag }}</span>
+      <h2>{{ translation.t().heroTitle }}</h2>
+      <p>{{ translation.t().heroText }}</p>
+
+      <div class="hero-actions">
+        <a routerLink="/catalog" class="primary-btn">
+          {{ translation.t().browseBooks }}
+        </a>
+        <a routerLink="/cart" class="secondary-btn">
+          {{ translation.t().openCart }}
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>{{ translation.t().featuredBooks }}</h3>
+      <p class="hero-card-text">{{ translation.t().featuredText }}</p>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <strong>500+</strong>
+          <span>{{ translation.language() === 'uk' ? 'книг у каталозі' : 'books in catalog' }}</span>
+        </div>
+
+        <div class="stat-box">
+          <strong>24/7</strong>
+          <span>{{ translation.language() === 'uk' ? 'доступ до магазину' : 'store availability' }}</span>
+        </div>
+
+        <div class="stat-box">
+          <strong>SPA</strong>
+          <span>{{ translation.language() === 'uk' ? 'Angular застосунок' : 'Angular application' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-sections">
+    <div class="info-card">
+      <h3>{{ translation.language() === 'uk' ? 'Що можна робити на сайті' : 'What you can do on this website' }}</h3>
+      <ul>
+        <li>{{ translation.language() === 'uk' ? 'Переглядати каталог книг' : 'Browse the catalog of books' }}</li>
+        <li>{{ translation.language() === 'uk' ? 'Додавати книги в обране' : 'Add books to favorites' }}</li>
+        <li>{{ translation.language() === 'uk' ? 'Керувати кошиком' : 'Manage your shopping cart' }}</li>
+        <li>{{ translation.language() === 'uk' ? 'Реєструватися та входити в систему' : 'Register and log into the system' }}</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h3>{{ translation.language() === 'uk' ? 'Чому цей проєкт сильний' : 'Why this project looks strong' }}</h3>
+      <ul>
+        <li>{{ translation.language() === 'uk' ? 'Angular SPA з роутингом' : 'Angular SPA with routing' }}</li>
+        <li>{{ translation.language() === 'uk' ? 'Окремі сторінки та компоненти' : 'Separate pages and components' }}</li>
+        <li>{{ translation.language() === 'uk' ? 'Кошик, обране, логін і реєстрація' : 'Cart, favorites, login, and registration' }}</li>
+        <li>{{ translation.language() === 'uk' ? 'Сучасний адаптивний дизайн' : 'Modern responsive design' }}</li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+<header class="topbar">
+  <div class="brand" routerLink="/home">
+    <div class="brand-mark">B</div>
+    <div class="brand-text">
+      <h1>{{ translation.t().brandTitle }}</h1>
+      <p>{{ translation.t().brandSubtitle }}</p>
+    </div>
+  </div>
+
+  <div class="topbar-right">
+    <div class="language-switch">
+      <button
+        type="button"
+        [class.active]="translation.language() === 'en'"
+        (click)="setLanguage('en')"
+      >
+        EN
+      </button>
+      <button
+        type="button"
+        [class.active]="translation.language() === 'uk'"
+        (click)="setLanguage('uk')"
+      >
+        UA
+      </button>
+    </div>
+
+    <nav class="nav">
+      <a routerLink="/home" routerLinkActive="active">{{ translation.t().home }}</a>
+      <a routerLink="/catalog" routerLinkActive="active">{{ translation.t().catalog }}</a>
+      <a routerLink="/favorites" routerLinkActive="active">{{ translation.t().favorites }}</a>
+      <a routerLink="/cart" routerLinkActive="active">{{ translation.t().cart }}</a>
+      <a routerLink="/login" routerLinkActive="active">{{ translation.t().login }}</a>
+      <a routerLink="/register" routerLinkActive="active">{{ translation.t().register }}</a>
+      <a routerLink="/add-book" routerLinkActive="active" class="add-book-link">
+        {{ translation.t().addBook }}
+      </a>
+    </nav>
+  </div>
+</header>

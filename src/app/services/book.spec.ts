@@ -1,0 +1,1 @@
+import { firstValueFrom } from 'rxjs'; import { BookService } from './book'; describe('BookService',()=>{ let service:BookService; beforeEach(()=>{localStorage.clear(); service=new BookService();}); it('returns books', async()=>{ const books=await firstValueFrom(service.getBooks()); expect(books.length).toBeGreaterThan(0); }); });

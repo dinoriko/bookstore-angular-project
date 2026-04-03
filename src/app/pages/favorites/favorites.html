@@ -1,0 +1,68 @@
+<section class="favorites-page">
+  <div class="favorites-header">
+    <h2>{{ translation.t().favorites }}</h2>
+    <p>{{ translation.t().favoritesText }}</p>
+  </div>
+
+  @if (favoriteBooks.length > 0) {
+    <div class="favorites-grid">
+      @for (book of favoriteBooks; track book.id) {
+        <article class="favorite-card">
+          <img [src]="book.image" [alt]="book.title[translation.language()]" class="favorite-image" />
+
+          <div class="favorite-content">
+            <h3>{{ book.title[translation.language()] }}</h3>
+            <p class="author">{{ book.author }}</p>
+            <p class="genre">
+              {{
+                book.genre === 'Programming' ? translation.t().programming :
+                book.genre === 'Design' ? translation.t().design :
+                book.genre === 'Business' ? translation.t().business :
+                book.genre === 'Fiction' ? translation.t().fiction :
+                translation.t().selfDevelopment
+              }}
+            </p>
+            <p class="description">{{ book.description[translation.language()] }}</p>
+
+            <div class="meta">
+              <span>{{ book.pages }} {{ translation.t().pages }}</span>
+              <span>★ {{ book.rating }}</span>
+              <span>{{ translation.t().stock }}: {{ book.stock }}</span>
+            </div>
+
+            <div class="bottom-row">
+              <strong class="price">${{ book.price }}</strong>
+
+              <div class="actions">
+                <a class="details-link" [routerLink]="['/book', book.id]">
+                  {{ translation.t().details }}
+                </a>
+
+                <button
+                  type="button"
+                  class="action-btn secondary"
+                  (click)="removeFromFavorites(book.id)"
+                >
+                  {{ translation.t().removeFavorite }}
+                </button>
+
+                <button
+                  type="button"
+                  class="action-btn primary"
+                  (click)="addToCart(book.id)"
+                >
+                  {{ translation.t().addToCart }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <h3>{{ translation.t().noFavorites }}</h3>
+      <p>{{ translation.t().noFavoritesText }}</p>
+    </div>
+  }
+</section>

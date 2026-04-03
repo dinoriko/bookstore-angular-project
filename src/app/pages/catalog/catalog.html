@@ -1,0 +1,97 @@
+<section class="catalog-page">
+  <div class="catalog-header">
+    <h2>{{ translation.t().catalog }}</h2>
+    <p>{{ translation.t().catalogText }}</p>
+  </div>
+
+  <div class="catalog-filters">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      [placeholder]="translation.t().searchPlaceholder"
+    />
+
+    <select [(ngModel)]="selectedGenre">
+      <option value="All">{{ translation.t().allGenres }}</option>
+      <option value="Programming">{{ translation.t().programming }}</option>
+      <option value="Design">{{ translation.t().design }}</option>
+      <option value="Business">{{ translation.t().business }}</option>
+      <option value="Fiction">{{ translation.t().fiction }}</option>
+      <option value="Self-development">{{ translation.t().selfDevelopment }}</option>
+    </select>
+  </div>
+
+  @if (filteredBooks.length > 0) {
+    <div class="catalog-grid">
+      @for (book of filteredBooks; track book.id) {
+        <article class="book-card">
+          <img
+            [src]="book.image"
+            [alt]="book.title[translation.language()]"
+            class="book-image"
+          />
+
+          <div class="book-content">
+            <h3>{{ book.title[translation.language()] }}</h3>
+            <p class="author">{{ book.author }}</p>
+
+            <p class="genre">
+              {{
+                book.genre === 'Programming' ? translation.t().programming :
+                book.genre === 'Design' ? translation.t().design :
+                book.genre === 'Business' ? translation.t().business :
+                book.genre === 'Fiction' ? translation.t().fiction :
+                translation.t().selfDevelopment
+              }}
+            </p>
+
+            <p class="description">
+              {{ book.description[translation.language()] }}
+            </p>
+
+            <div class="meta">
+              <span>{{ book.pages }} {{ translation.t().pages }}</span>
+              <span>★ {{ book.rating }}</span>
+              <span>{{ translation.t().stock }}: {{ book.stock }}</span>
+            </div>
+
+            <div class="bottom-row">
+              <strong class="price">${{ book.price }}</strong>
+
+              <div class="actions">
+                <a class="details-link" [routerLink]="['/book', book.id]">
+                  {{ translation.t().details }}
+                </a>
+
+                <button
+                  type="button"
+                  class="action-btn secondary"
+                  (click)="toggleFavorite(book.id)"
+                >
+                  {{
+                    isFavorite(book.id)
+                      ? translation.t().removeFavorite
+                      : translation.t().addFavorite
+                  }}
+                </button>
+
+                <button
+                  type="button"
+                  class="action-btn primary"
+                  (click)="addToCart(book.id)"
+                >
+                  {{ translation.t().addToCart }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <h3>{{ translation.t().noItems }}</h3>
+      <p>{{ translation.t().noItemsText }}</p>
+    </div>
+  }
+</section>
